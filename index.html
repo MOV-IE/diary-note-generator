@@ -29,7 +29,7 @@ legend{font-weight:600;font-size:12px;color:#8b6b58;padding-right:6px}
 .btn{display:block;width:100%;margin-top:10px;padding:10px;border:none;border-radius:8px;background:#8b6b58;color:#fff;font:600 14px inherit;cursor:pointer}
 .btn.ghost{background:#f3ece7;color:#8b6b58}
 /* 패턴 고르기 카드 */
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 6px}
 .pick button{border:1.5px solid #ddd;border-radius:10px;background:#fff;padding:8px 4px 6px;cursor:pointer;font:inherit;color:#555;display:flex;flex-direction:column;align-items:center;gap:5px}
 .pick button svg{width:44px;height:58px;display:block}
 .pick button.on{border-color:#8b6b58;color:#8b6b58;font-weight:600;background:#faf6f3}
@@ -74,6 +74,7 @@ legend{font-weight:600;font-size:12px;color:#8b6b58;padding-right:6px}
       <button data-v="lined"><svg viewBox="0 0 44 58"><rect x=".5" y=".5" width="43" height="57" rx="2" fill="#fff" stroke="#ccc"/><g stroke="currentColor" stroke-width=".8"><path d="M6 12H38M6 18H38M6 24H38M6 30H38M6 36H38M6 42H38M6 48H38"/></g></svg>줄</button>
       <button data-v="grid"><svg viewBox="0 0 44 58"><rect x=".5" y=".5" width="43" height="57" rx="2" fill="#fff" stroke="#ccc"/><g stroke="currentColor" stroke-width=".6"><path d="M6 8H38M6 14H38M6 20H38M6 26H38M6 32H38M6 38H38M6 44H38M6 50H38M6 8V50M12 8V50M18 8V50M24 8V50M30 8V50M36 8V50"/></g></svg>스퀘어</button>
       <button data-v="dot"><svg viewBox="0 0 44 58"><rect x=".5" y=".5" width="43" height="57" rx="2" fill="#fff" stroke="#ccc"/><g fill="currentColor" id="dotIcon"></g></svg>도트</button>
+      <button data-v="blank"><svg viewBox="0 0 44 58"><rect x=".5" y=".5" width="43" height="57" rx="2" fill="#fff" stroke="#ccc"/></svg>블랭크</button>
     </div>
     <div class="row" id="spLinedRow"><label>줄 간격 (mm)</label><input type="number" data-k="spLined" step=".5" min="2"></div>
     <div class="row" id="spGridRow"><label>칸 크기 (mm)</label><input type="number" data-k="spGrid" step=".5" min="2"></div>
@@ -85,7 +86,7 @@ legend{font-weight:600;font-size:12px;color:#8b6b58;padding-right:6px}
     <div class="row" id="dotSizeRow"><label>점 크기 (mm)</label><input type="number" data-k="dotSize" step=".05" min=".1"></div>
     <div class="row" id="fillRow"><label>페이지 꽉 채우기</label><input type="checkbox" data-k="fill"></div>
     <p class="hint" id="fillHint">머리 칸이 없을 때 패턴을 여백 없이 속지 끝까지 그려요. 머리 칸을 켜면 여백 안에 그려요.</p>
-    <div class="row"><label>패턴 자리</label><div class="seg" data-k="align"><button data-v="center">가운데</button><button data-v="top">위에 붙임</button></div></div>
+    <div class="row" id="alignRow"><label>패턴 자리</label><div class="seg" data-k="align"><button data-v="center">가운데</button><button data-v="top">위에 붙임</button></div></div>
     <p class="hint" id="patHint"></p>
   </fieldset>
 
@@ -145,6 +146,30 @@ legend{font-weight:600;font-size:12px;color:#8b6b58;padding-right:6px}
     <div class="row"><label>확대</label><input type="range" data-k="zoom" min="1" max="4" step=".1" style="width:130px"></div>
   </fieldset>
 
+  <fieldset id="fsEmb"><legend>각인 문구</legend>
+    <div class="row"><label>문구</label><input type="text" data-k="embText" placeholder="비우면 안 넣어요"></div>
+    <div class="row"><label>글꼴</label><select data-k="embFont">
+      <option value="'Open Sans'">Open Sans</option>
+      <option value="Jost">Jost</option>
+      <option value="'Helvetica Neue', Helvetica, Arial">Helvetica</option>
+      <option value="'Avenir Next', Avenir, Jost">Avenir</option>
+      <option value="Didot, 'Bodoni 72', serif">Didot</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Apple SD Gothic Neo', 'Noto Sans KR'">고딕 (한글)</option>
+      <option value="'AppleMyungjo', 'Nanum Myeongjo', 'Noto Serif KR', serif">명조 (한글)</option>
+      <option value="custom">직접 입력…</option>
+    </select></div>
+    <div class="row" id="embCustomRow"><label>폰트 이름</label><input type="text" data-k="embCustom" placeholder="예: Gill Sans"></div>
+    <div class="row"><label>글자 크기 (pt)</label><input type="number" data-k="embSize" step=".5" min="3"></div>
+    <div class="row"><label>기울이기</label><input type="checkbox" data-k="embItalic"></div>
+    <div class="row"><label>굵기</label><div class="seg" data-k="embWeight"><button data-v="300">얇게</button><button data-v="400">보통</button><button data-v="600">굵게</button></div></div>
+    <div class="row"><label>자간 (em)</label><input type="number" data-k="embSpacing" step=".05"></div>
+    <div class="row"><label>색</label><span class="cpick"><input type="color" data-k="embColor"><input type="text" class="hex" data-hk="embColor" maxlength="7" spellcheck="false" autocomplete="off"></span></div>
+    <div class="row"><label>진하기 (%)</label><input type="number" data-k="embOpacity" step="5" min="5" max="100"></div>
+    <div class="row"><label>링 쪽 끝에서 거리 (mm)</label><input type="number" data-k="embPos" step=".5" min="0"></div>
+    <p class="hint">모든 쪽의 링 쪽 여백 가운데(가운데 두 구멍 사이, 약 45mm 안)에 세로로 들어가고 인쇄돼요. 거리를 0으로 두면 링 쪽 여백 한가운데예요.</p>
+  </fieldset>
+
   <button class="btn" id="print">PDF로 저장 / 인쇄</button>
   <button class="btn ghost" id="reset">처음 설정으로 되돌리기</button>
   <p class="hint" style="margin-top:10px">인쇄 창에서 <b>PDF로 저장</b>을 고르세요. 용지 크기가 잡히지 않으면 Chrome으로 열어 주세요. 여백은 ‘없음’, 배율은 100%로 두세요.</p>
@@ -153,7 +178,21 @@ legend{font-weight:600;font-size:12px;color:#8b6b58;padding-right:6px}
 <main id="stage"><div id="pages"></div></main>
 
 <script>
+// 각인 문구: 링 쪽 여백 가운데에 세로로 넣는 글자예요. edge는 링이 있는 쪽 (left/right, 눕혀 그리는 속지는 top/bottom)
+function EMB(edge, band) {
+  const cr = document.getElementById('embCustomRow'); if (cr) cr.style.display = st.embFont === 'custom' ? '' : 'none';
+  if (!st.embText) return '';
+  const font = st.embFont === 'custom' ? (st.embCustom ? `'${st.embCustom}', 'Open Sans'` : "'Open Sans'") : st.embFont;
+  const b = +st.embPos > 0 ? 2 * +st.embPos : band;
+  const vert = edge === 'left' || edge === 'right';
+  const box = vert ? `top:0;bottom:0;${edge}:0;width:${b}mm` : `left:0;right:0;${edge}:0;height:${b}mm`;
+  const rot = (edge === 'left' || edge === 'bottom') ? 'transform:rotate(180deg);' : '';
+  const t = String(st.embText).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  return `<div class="emb" style="position:absolute;${box};display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1">`
+    + `<span style="${vert ? 'writing-mode:vertical-rl;' : ''}${rot}font-family:${font.replace(/"/g, "'")}, sans-serif;font-size:${+st.embSize}pt;font-style:${st.embItalic ? 'italic' : 'normal'};font-weight:${st.embWeight};letter-spacing:${+st.embSpacing}em;color:${st.embColor};opacity:${(+st.embOpacity || 100) / 100};white-space:nowrap;line-height:1">${t}</span></div>`;
+}
 const DEFAULTS = {
+  embText:'', embFont:"'Open Sans'", embCustom:'', embSize:6, embItalic:false, embWeight:'400', embSpacing:.15, embColor:'#888888', embOpacity:100, embPos:0,
   pattern:'dot', spLined:6, spGrid:5, spDot:5, lineStyle:'solid', marginLine:false, fill:true, marginPos:12, major:0, dotSize:.35,
   align:'center',
   head:'none', headTxt:'date', noTxt:'no.', fsHead:6, pageNo:false, pageStart:1, font:"'Open Sans'", customFont:'', italic:true,
@@ -262,7 +301,7 @@ function notePage(idx, back) {
     for (let j = 0; j <= ny; j++) { const yv = oy + j*sp; if (!inside(yv, H)) continue; const y = r3(yv), s = `M${r3(gx0)} ${y}H${r3(gx1)}`; if (mj && j % mj === 0) pm += s; else p += s; }
     svg += `<path d="${p}" stroke="${col}" stroke-width="${lw}" fill="none" stroke-linecap="square"/>`;
     if (pm) svg += `<path d="${pm}" stroke="${col}" stroke-width="${r3(lw*2)}" fill="none" stroke-linecap="square"/>`;
-  } else {
+  } else if (st.pattern === 'dot') {
     const rr = r3(Math.max(.05, +st.dotSize) / 2);
     // 점은 길이 0인 선에 둥근 끝을 줘서 그려요 (PDF가 가벼워져요)
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const xv = ox + i*sp, yv = oy + j*sp; if (inside(xv, W) && inside(yv, H)) p += `M${r3(xv)} ${r3(yv)}h0`; }
@@ -276,7 +315,7 @@ function notePage(idx, back) {
   let ring = '';
   if (st.showRing && !printing) ring = ringSvg(H, Math.max(3, +st.mRing), !back, false, `${back ? 'right' : 'left'}:0;top:0`);
   // 링 띠는 패턴 뒤에 깔아요
-  return `<section class="page">${ring}<svg class="pat" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><g opacity="${op}">${svg}</g></svg>${html}</section>`;
+  return `<section class="page">${ring}<svg class="pat" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><g opacity="${op}">${svg}</g></svg>${html}${EMB(back ? 'right' : 'left', Math.max(3, +st.mRing))}</section>`;
 }
 
 const PAPERS = { a4: [210, 297], a5: [148, 210] };
@@ -351,7 +390,7 @@ function render() {
   // 패턴 정보
   const sp = +(st.pattern === 'lined' ? st.spLined : st.pattern === 'grid' ? st.spGrid : st.spDot);
   const aw = st.w - st.mRing - st.mFree;
-  document.getElementById('patHint').textContent = st.pattern === 'lined'
+  document.getElementById('patHint').textContent = st.pattern === 'blank' ? '아무 무늬 없는 빈 속지예요. 머리 칸과 쪽 번호는 그대로 넣을 수 있어요.' : st.pattern === 'lined'
     ? `한 쪽에 대략 ${Math.floor((st.h - st.mTop - st.mBot) / sp)}줄이 들어가요.`
     : `가로 ${Math.floor(aw / sp)}칸 × 세로 ${Math.floor((st.h - st.mTop - st.mBot) / sp)}칸 정도예요. 남는 길이는 ‘패턴 자리’에 따라 나눠요.`;
   document.querySelectorAll('#pick button').forEach(b => b.classList.toggle('on', b.dataset.v === st.pattern));
@@ -361,7 +400,8 @@ function render() {
   show('marginPosRow', P === 'lined' && st.marginLine);
   show('spGridRow', P === 'grid'); show('majorRow', P === 'grid');
   show('spDotRow', P === 'dot'); show('dotSizeRow', P === 'dot');
-  show('lineWRow', P !== 'dot' || st.head !== 'none');
+  show('lineWRow', (P !== 'dot' && P !== 'blank') || st.head !== 'none');
+  show('fillRow', P !== 'blank'); show('fillHint', P !== 'blank'); show('alignRow', P !== 'blank');
   show('headTxtRow', st.head !== 'none'); show('noTxtRow', st.head === 'both'); show('fsHeadRow', st.head !== 'none' || st.pageNo);
   show('pageStartRow', st.pageNo);
   show('customFontRow', st.font === 'custom');
